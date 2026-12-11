@@ -1,12 +1,12 @@
 # Waterfall and Agile Simulation
 
-A Python simulation of how changes in software requirements affect project duration, cost and the time it takes to complete individual tasks.
+A discrete-event simulation in Python comparing how changes in software requirements affect project duration, cost and the time it takes to complete individual tasks under Waterfall and Agile.
 
 For my master's thesis, I built a simulation in Python with SimPy to compare how Waterfall and Agile handle the same changes to project requirements. A hypothetical scheduling app for therapists at a rehabilitation clinic provided the setting for the study.
 
 ## How the simulation works
 
-Both approaches start with seven initial requirements. During the project, a change request can add one more item to the team's workload. The two approaches differ in when they take on that extra work and when they count it as finished.
+Both approaches start with seven initial requirements. As the project progresses, more change requests can arrive. Each adds one work item. The two approaches differ in when they take on that extra work and when they count it as finished.
 
 ### Waterfall
 
@@ -20,25 +20,27 @@ The team keeps the seven initial requirements in a waiting list called the backl
 
 ## Simulation scenarios
 
-The three scenarios cover projects with no change requests, occasional change requests and more frequent change requests. I ran each case 1,000 times per approach. In each pair of runs, both approaches received the same requests on the same days.
+The percentages in the charts show the daily chance of a new change request. On each working day from day 1 through day 39, that chance is 0% in the baseline scenario, 10% in the second and 30% in the third. At most one request can arrive per day. Both approaches use the same arrival window, which ends just before the shorter baseline project finishes on day 40.
+
+When you run the script once, it automatically simulates each scenario 1,000 times per approach. In every pair of runs, Waterfall and Agile receive the same requests on the same days.
 
 ## Key results
 
-With no changes, the project took 44 working days under Waterfall and 40 under Agile.
+With the default settings, projects took longer on average as change requests became more frequent. Agile finished sooner than Waterfall in all three scenarios.
 
 ![Mean project duration at 0%, 10% and 30% daily probability of a change request. Waterfall took 44, 67.54 and 113.87 days. Agile took 40, 57.37 and 95.80 days.](docs/project-duration.png)
 
-Because the starting durations differ, I compared each approach with its own result without changes. In the scenario with the most frequent changes, requests added an average of 69.87 working days under Waterfall and 55.80 under Agile.
+How much extra time did the changes add? The second chart compares each approach with its own duration without changes. In both scenarios with change requests, the extra work extended Waterfall projects more than Agile projects on average. The gap was larger when changes were more frequent.
 
 ![Extra working days compared with each approach's baseline. At 10%, Waterfall added 23.54 days and Agile added 17.37. At 30%, the increases were 69.87 and 55.80 days.](docs/duration-increase.png)
 
 ## Model limitations
 
-The model treats all work items as equal in size and uses a fixed cost of 1,000 units per working day. The results depend on these assumptions and the timing of each phase or sprint.
+The model treats all work items as equal in size and uses a fixed cost of 1,000 units per working day. Under that pricing rule, a longer project always costs proportionally more. The figures describe the simulated projects.
 
 ## Prerequisites
 
-Python 3.8 or later.
+Python 3.8 or later for SimPy.
 
 ## Installation and setup
 
@@ -49,6 +51,8 @@ On GitHub, click Code → Download ZIP and extract the ZIP file.
 ### 2. Install SimPy
 
 Open a terminal in the extracted project folder. Use `python3` on macOS and Linux. On Windows, use `python` instead.
+
+SimPy is the Python library that keeps track of simulated time. The model uses it to schedule events such as the arrival of a change request or the end of a sprint.
 
 If SimPy is already installed in your Python environment, continue to step 3. Otherwise, install it with the following command.
 
@@ -65,6 +69,19 @@ python3 simulation.py
 ```
 
 The terminal shows the number of change requests, project duration, project cost and average flow time for each scenario. Flow time measures how long an item takes from arrival to completion, including time spent waiting.
+
+## Explore the simulation
+
+In `simulation.py`, the settings are at the top. The Waterfall and Agile functions follow, and `main()` at the end runs both models and prints the results. To try a different setup, change the daily probabilities in `SCENARIOS`, the sprint length in `SPRINT_LENGTH` or the time allowed for a Waterfall development round in `DEVELOPMENT_TIME`. Save the file and run the same command again.
+
+The default output summarizes all runs. To follow the events in a single run of each scenario, edit these two existing settings near the top of the file as shown below.
+
+```
+NUMBER_OF_SCENARIO_REPETITIONS = 1
+PRINT_PROCESS_LOG = True
+```
+
+The log shows when Waterfall phases start and finish, when requests enter the Agile backlog and which items each sprint completes. For a separate line of results per run, set `PRINT_ALL_REPETITION_RESULTS = True`. To reproduce the charts, use the original model settings, 1,000 repetitions and both output flags set to `False`.
 
 ## Note
 
