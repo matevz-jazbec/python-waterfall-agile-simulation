@@ -72,16 +72,15 @@ The terminal shows the number of change requests, project duration, project cost
 
 ## Explore the simulation
 
-In `simulation.py`, the settings are at the top. The Waterfall and Agile functions follow, and `main()` at the end runs both models and prints the results. To try a different setup, change the daily probabilities in `SCENARIOS`, the sprint length in `SPRINT_LENGTH` or the time allowed for a Waterfall development round in `DEVELOPMENT_TIME`. Save the file and run the same command again.
+In `simulation.py`, the settings are at the top. The Waterfall and Agile functions follow, and `main()` at the end runs both models and prints the results. To try a different setup, change the daily probabilities in `SCENARIOS`, the sprint length in `SPRINT_LENGTH` or the time allowed for a Waterfall development round in `DEVELOPMENT_TIME`.
 
-The default output summarizes all runs. To follow the events in a single run of each scenario, edit these two existing settings near the top of the file as shown below.
+The default output summarizes all runs.
 
-```
-NUMBER_OF_SCENARIO_REPETITIONS = 1
-PRINT_PROCESS_LOG = True
-```
+- Set `NUMBER_OF_SCENARIO_REPETITIONS` to the number of times you want to run each scenario for each approach.
+- Set `PRINT_PROCESS_LOG` to `True` to see what happens during each run, including when Waterfall phases and Agile sprints start and finish.
+- Set `PRINT_ALL_REPETITION_RESULTS` to `True` to print a separate line of results for each run.
 
-The log shows when Waterfall phases start and finish, when requests enter the Agile backlog and which items each sprint completes. For a separate line of results per run, set `PRINT_ALL_REPETITION_RESULTS = True`. To reproduce the charts, use the original model settings, 1,000 repetitions and both output flags set to `False`.
+To reproduce the charts, use the original model settings.
 
 ## Note
 
