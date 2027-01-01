@@ -23,11 +23,7 @@ We addressed the following challenges when building the model.
 
 ## Simulation results
 
-In both models, changes in requirements increased project duration and cost. The average increases were greater under Waterfall than under Agile. The gap widened as change requests became more frequent.
-
-Across all alternative timing settings tested in the thesis, change requests consistently added more time under Waterfall than under Agile.
-
-The terminal output summarizes the number of change requests, project duration, project cost and average flow time.
+In both models, changes in requirements increased project duration and cost. The average increases were greater under Waterfall than under Agile. The gap widened as change requests became more frequent. Across all alternative timing settings tested in the thesis, change requests consistently added more time under Waterfall than under Agile. The terminal output summarizes the number of change requests, project duration, project cost and average flow time.
 
 [Simulation output with the default settings](https://github.com/matevz-jazbec/python-waterfall-agile-simulation/blob/main/docs/simulation-output.txt)
 
