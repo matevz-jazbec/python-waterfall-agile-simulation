@@ -1,38 +1,37 @@
 # Waterfall and Agile Simulation
 
-As part of a master's thesis, we built a discrete-event simulation in Python with SimPy to compare how changing requirements affect project duration and cost under Waterfall and Agile. We modeled the development of a hypothetical mobile app that lets therapists at a rehabilitation clinic view their daily schedules.
+As part of a master's thesis, we built a discrete-event simulation of the software development process in Python using SimPy. We used it to compare how changes in requirements affect project duration and cost under Waterfall and Agile.
 
 ## How the simulation works
 
-Both simplified models start with seven requirements. Each new change request adds one work item. The three scenarios differ in the daily probability of a new request (0%, 10% or 30%).
+Both simplified models start with seven initial requirements. Each new change request adds one work item. The three scenarios differ in the daily probability of a new change request (0%, 10% or 30%).
 
-**Waterfall.** The model groups early requests with the seven initial requirements and puts later requests in a second batch. Each batch goes through design, development and testing. All items in a batch finish together when testing ends.
+**Waterfall.** The model groups early change requests with the initial requirements in the first batch and assigns later requests to a second batch. Each batch goes through design, development and testing in sequence. All items in a batch are complete when testing ends.
 
-**Agile.** The seven requirements enter the backlog. The model selects items from the front of the backlog at the start of each sprint and marks them as complete at the end. New requests join the backlog without changing the sprint in progress.
+**Agile.** The initial requirements go into the backlog. At the start of each sprint, the model selects work items from the front of the backlog. New requests join the backlog as they arrive, without changing the scope of the current sprint. The selected items are complete at the end of the sprint.
 
 ## Python implementation
 
 We addressed the following challenges when building the model.
 
-- **Modeling time.** SimPy tracks the timing of development phases, sprints and incoming change requests.
-- **Handling concurrent events.** In the Agile model, one SimPy process runs the sprints while another adds incoming requests to the backlog.
-- **Comparing the two approaches.** The program generates one random schedule per run so both models receive the same requests on the same days.
-- **Reproducing results.** A fixed sequence of random seeds lets requests vary between runs while keeping the entire experiment reproducible.
-- **Tracking individual items.** We use lists to group items by ID and dictionaries to record when each item enters the model and how long it takes to finish, including waiting time (*flow time*).
-- **Automating experiments.** The program repeats each scenario, calculates summary statistics and compares the results with the no-change scenario for each approach.
+- **Modeling time.** We used SimPy to schedule development phases, sprints and the arrival of change requests.
+- **Running concurrent processes.** In the Agile model, one SimPy process runs the sprints while another adds change requests to the backlog at their scheduled arrival times.
+- **Ensuring a fair comparison.** For each pair of runs, the program generates a single random schedule of change requests. Both models receive the same requests on the same days.
+- **Reproducing results.** A fixed sequence of random seeds allows requests to vary between runs while keeping the experiment reproducible.
+- **Tracking individual work items.** We used lists and dictionaries to track each item and calculate its *flow time*, the time from arrival to completion, including time spent waiting.
+- **Automating experiments and analysis.** With the default settings, the program runs 6,000 simulations, calculates summary statistics and compares each approach's results with its own baseline without changes.
 
-## Key results
+## Simulation results
 
-With the default settings, we ran each scenario 1,000 times per approach, for a total of 6,000 simulations.
+In both models, changes in requirements increased project duration and cost. The average increases were greater under Waterfall than under Agile. The gap widened as change requests became more frequent.
 
-With a 30% daily chance of a change request, we measured how much longer each approach took on average compared with its own baseline without changes.
+Across all alternative timing settings tested in the thesis, change requests consistently added more time under Waterfall than under Agile.
 
-- **Waterfall** — 69.87 additional working days
-- **Agile** — 55.80 additional working days
+The terminal output summarizes the number of change requests, project duration, project cost and average flow time.
 
-Modeled costs also rose more under Waterfall. Changes added more time under Waterfall than under Agile across all alternative timing settings tested in the thesis.
+[Simulation output with the default settings](https://github.com/matevz-jazbec/python-waterfall-agile-simulation/blob/main/docs/simulation-output.txt)
 
-## Installing SimPy
+## Running the simulation
 
 We used Python 3.13.5 and SimPy 4.1.1 for the thesis simulations.
 
@@ -42,28 +41,21 @@ If SimPy isn't already installed, run this command in your active virtual enviro
 python -m pip install simpy
 ```
 
-## Running the simulation
-
-With your virtual environment active, run this command from the project directory.
+From the project directory, run the simulation with the same virtual environment active.
 
 ```bash
 python simulation.py
 ```
 
-The program prints summary statistics for the number of change requests, project duration, project cost and average flow time.
-
-[Simulation output with the default settings](docs/simulation-output.txt)
-
 ## Adjusting the simulation
 
-The settings at the top of [simulation.py](simulation.py) control the probability of new requests and the duration and capacity of Waterfall phases and Agile sprints.
+At the top of [simulation.py](https://github.com/matevz-jazbec/python-waterfall-agile-simulation/blob/main/simulation.py), you can adjust the number of repetitions per scenario, the daily probability of a new change request, and the duration and capacity of Waterfall phases and Agile sprints.
 
-| Parameter | What it controls |
-| --- | --- |
-| `NUMBER_OF_SCENARIO_REPETITIONS` | Number of runs per scenario for each approach |
-| `PRINT_PROCESS_LOG` | Whether to print a detailed log of simulation events |
-| `PRINT_ALL_REPETITION_RESULTS` | Whether to print the results of each individual run |
+In addition to the default summary, two optional outputs are available. Both are disabled by default (`False`).
 
-## Use of AI
+- Set `PRINT_PROCESS_LOG` to `True` to display a detailed log of simulation events, including the start and end of Waterfall phases and Agile sprints.
+- Set `PRINT_ALL_REPETITION_RESULTS` to `True` to display the results of each individual run.
 
-We used ChatGPT (OpenAI, GPT-5 and GPT-6 series) to help develop the code and prepare this repository.
+## Note
+
+AI (ChatGPT, OpenAI) was used to help develop the code and prepare this repository.
