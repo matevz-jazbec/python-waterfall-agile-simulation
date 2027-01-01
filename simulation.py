@@ -1,5 +1,3 @@
-# I used ChatGPT (OpenAI, GPT-5 and GPT-6 series) to help develop this code.
-
 """Compare simplified Waterfall and Agile models with and without requirements changes."""
 
 import math

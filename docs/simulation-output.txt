@@ -1,0 +1,78 @@
+
+
+Waterfall
+============================================================
+Summary by scenario
+============================================================
+scenario_1_no_CR
+Metric                               mean          min          max          std
+Change requests                      0.00            0            0         0.00
+Project duration                    44.00           44           44         0.00
+Project cost                     44000.00        44000        44000         0.00
+Flow time                           44.00        44.00        44.00         0.00
+
+scenario_2_CR_arrival_rate_low
+Metric                               mean          min          max          std
+Change requests                      3.91            0           12         1.93
+Project duration                    67.54           44          116        11.61
+Project cost                     67536.00        44000       116000     11606.18
+Flow time                           49.18        38.11        76.50         6.63
+
+scenario_3_CR_arrival_rate_high
+Metric                               mean          min          max          std
+Change requests                     11.65            4           20         2.77
+Project duration                   113.87           68          164        16.61
+Project cost                    113872.00        68000       164000     16606.61
+Flow time                           74.87        41.73       110.85        11.24
+
+============================================================
+Increase over the baseline without change requests
+============================================================
+Scenario                Metric                  Increase
+CR_arrival_rate_low     Project duration           23.54
+CR_arrival_rate_low     Project cost            23536.00
+CR_arrival_rate_low     Flow time                   5.18
+CR_arrival_rate_high    Project duration           69.87
+CR_arrival_rate_high    Project cost            69872.00
+CR_arrival_rate_high    Flow time                  30.87
+
+
+
+Agile
+============================================================
+Summary by scenario
+============================================================
+scenario_1_no_CR
+Metric                               mean          min          max          std
+Change requests                      0.00            0            0         0.00
+Project duration                    40.00           40           40         0.00
+Project cost                     40000.00        40000        40000         0.00
+Flow time                           22.86        22.86        22.86         0.00
+
+scenario_2_CR_arrival_rate_low
+Metric                               mean          min          max          std
+Change requests                      3.91            0           12         1.93
+Project duration                    57.37           40          100         9.86
+Project cost                     57370.00        40000       100000      9863.08
+Flow time                           25.66        19.40        40.47         3.13
+
+scenario_3_CR_arrival_rate_high
+Metric                               mean          min          max          std
+Change requests                     11.65            4           20         2.77
+Project duration                    95.80           60          140        13.98
+Project cost                     95800.00        60000       140000     13984.12
+Flow time                           39.38        21.73        57.46         5.97
+
+============================================================
+Increase over the baseline without change requests
+============================================================
+Scenario                Metric                  Increase
+CR_arrival_rate_low     Project duration           17.37
+CR_arrival_rate_low     Project cost            17370.00
+CR_arrival_rate_low     Flow time                   2.80
+CR_arrival_rate_high    Project duration           55.80
+CR_arrival_rate_high    Project cost            55800.00
+CR_arrival_rate_high    Flow time                  16.53
+
+--- end of simulation ---
+
