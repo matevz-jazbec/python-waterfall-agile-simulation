@@ -25,6 +25,8 @@ We addressed the following challenges when building the model.
 
 In both models, changes in requirements increased project duration and cost. The average increases were greater under Waterfall than under Agile. The gap widened as change requests became more frequent. Across all alternative timing settings tested in the thesis, change requests consistently added more time under Waterfall than under Agile. The [terminal output](docs/simulation-output.txt) summarizes the number of change requests, project duration, project cost and average flow time.
 
+<img src="docs/project-duration-by-scenario.png" alt="Average project duration in days for Waterfall and Agile at daily change request probabilities of 0%, 10% and 30%" width="720">
+
 ## Running the simulation
 
 We used Python 3.13.5 and SimPy 4.1.1 for the thesis simulations.
