@@ -46,4 +46,4 @@ At the top of [simulation.py](https://github.com/matevz-jazbec/python-waterfall-
 
 ## Note
 
-AI (ChatGPT, OpenAI) was used to help develop the code and prepare this repository.
+AI (ChatGPT, OpenAI) was used to assist with coding and the preparation of this repository.
