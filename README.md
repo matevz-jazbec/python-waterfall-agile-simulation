@@ -44,7 +44,7 @@ python simulation.py
 
 ## Adjusting the simulation
 
-At the top of [simulation.py](https://github.com/matevz-jazbec/python-waterfall-agile-simulation/blob/main/simulation.py), you can adjust the number of repetitions per scenario, the daily probability of a new change request, and the duration and capacity of Waterfall phases and Agile sprints. In addition to the default summary, two optional outputs are available. Both are disabled by default.
+At the top of [simulation.py](simulation.py), you can adjust the number of repetitions per scenario, the daily probability of a new change request, and the duration and capacity of Waterfall phases and Agile sprints. In addition to the default summary, two optional outputs are available. Both are disabled by default.
 - Set `PRINT_PROCESS_LOG` to `True` to display a detailed log of simulation events, including the start and end of Waterfall phases and Agile sprints.
 - Set `PRINT_ALL_REPETITION_RESULTS` to `True` to display the results of each individual run.
 
